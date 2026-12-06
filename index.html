@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Alfia &amp; Dandy · The Wedding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Imbue&family=Cormorant+Garamond:wght@400;600&family=Noto+Sans+Javanese&family=Amiri&display=swap" rel="stylesheet">
@@ -18,9 +20,9 @@ section:not(.cr) :is(h2,.disp){background:var(--gl);-webkit-background-clip:text
 .sp{margin-top:40px}
 .ar{font:19px/2 Amiri,serif;direction:rtl}
 .tr{font-size:15px;line-height:1.5;margin:14px 0 6px}
-#hero{padding:0;height:240svh;background:#000}
-.hs{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.hbg{position:absolute;inset:-6%;z-index:-1;background:url(assets/hero.jpeg) center/cover;transform:scale(calc(1 + var(--p,0)*.3));filter:blur(calc(var(--p,0)*5px))}
+#hero{padding:0;height:240vh;height:240lvh;background:#000}
+.hs{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 24px 24px}
+.hbg{position:absolute;inset:-6%;z-index:-1;background:url(assets/hero.jpeg) center top/cover;transform:scale(calc(1 + var(--p,0)*.3));filter:blur(calc(var(--p,0)*5px))}
 .h1b{opacity:calc(1 - var(--p,0)*2.2);transform:translateY(calc(var(--p,0)*-70px)) scale(calc(1 - var(--p,0)*.1))}
 .h2b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:clamp(0,calc((var(--p,0) - .3)*3),1);display:flex;flex-direction:column;align-items:center;gap:32px}
 .scr{position:absolute;bottom:28px;font-size:24px;opacity:calc(1 - var(--p,0)*6);animation:bob 2s infinite}
@@ -82,6 +84,7 @@ input,select,textarea{width:100%;padding:12px;margin:5px 0;border-radius:14px;bo
 select:disabled{opacity:.45;background:#ddd;cursor:not-allowed}
 .ga a{background:var(--mar);color:var(--gold);border-radius:99px;padding:6px 12px;font-weight:600;text-decoration:none}
 .ga button{background:none;color:var(--mar);border:1.5px solid var(--mar)}.ga button:disabled{border-color:#6e0f2d66;color:#6e0f2d99}
+.cr .sec{background:var(--grn);color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
 </style></head><body>
 
 <div id="gate">
@@ -140,7 +143,7 @@ select:disabled{opacity:.45;background:#ddd;cursor:not-allowed}
  <p>Jl. H. Nonon Sonthanie, Duren Jaya, Bekasi Timur, Kota Bekasi, West Java 17112</p>
  <button onclick="openM('loc',map)" data-t="view"></button>
  <button onclick="addCal()" data-t="cal"></button>
- <button onclick="openM('sp',secret)" data-t="sp"></button>
+ <button class="sec" onclick="openM('sp',secret)" data-t="sp"></button>
  <img class="lg" src="assets/logo-green.png" alt="Alfia &amp; Dandy">
 </section>
 
@@ -194,7 +197,7 @@ const GIFTS=[
 {id:'airfryer',ic:'🍟',n:{en:'Air Fryer',id:'Air Fryer'},url:'https://id.shp.ee/ci1wFvBH',done:true},
 {id:'cctv',ic:'📹',n:{en:'CCTV',id:'CCTV'},url:'https://id.shp.ee/u6bwNdsj',qty:4},
 {id:'pan',ic:'🍳',n:{en:'Frying Pan',id:'Wajan'},url:'https://id.shp.ee/it71XpCn'},
-{id:'knives',ic:'🔪',n:{en:'Knife Set',id:'Set Pisau Dapur'},url:'https://id.shp.ee/3XdTGqAw'},
+{id:'knives',ic:'🔪',n:{en:'Knife Set',id:'Set Pisau Dapur'},url:'https://id.shp.ee/eEVhEuVX'},
 {id:'stove',ic:'🔥',n:{en:'Stove',id:'Kompor'},url:'https://id.shp.ee/QsB7SkYe'},
 {id:'teapot',ic:'🫖',n:{en:'Teapot',id:'Teko Teh'},url:'https://id.shp.ee/nNBHoAT4'}];
 const ACC=[['R. Dandy Yusuf Maynardi','0353167593'],['Alfiaturrokhmah','8850976911']];
@@ -237,9 +240,11 @@ const to=(new URLSearchParams(location.search).get('to')||'').slice(0,60);
 $('#gn').textContent=to||'Guest';
 let L='en';
 function lang(l){L=l;document.documentElement.lang=l;$$('[data-t]').forEach(e=>e.innerHTML=T[l][e.dataset.t]);$$('[data-p]').forEach(e=>e.placeholder=T[l][e.dataset.p])}
-function go(l){lang(l);$('#gate').classList.add('off');$('#dock').classList.add('on');{const a=$('#bgm');a.src='assets/'+(Math.random()<.5?'song':'song2')+'.mp3';a.play().catch(()=>{})}$('#nm').value=to;wishes()}
-function mus(){const a=$('#bgm');a.paused?a.play():a.pause()}
-{const a=$('#bgm'),b=$('#mus');a.addEventListener('play',()=>b.textContent='⏸');a.addEventListener('pause',()=>b.textContent='▶');a.addEventListener('error',()=>{if(!/song\.mp3/.test(a.src)){a.src='assets/song.mp3';a.play().catch(()=>{})}})}
+function go(l){lang(l);$('#gate').classList.add('off');$('#dock').classList.add('on');$('#bgm').play().catch(()=>{});$('#nm').value=to;wishes()}
+let held=false;
+function mus(){const a=$('#bgm');if(a.paused){held=false;a.play().catch(()=>{})}else{held=true;a.pause()}}
+{const a=$('#bgm'),b=$('#mus');a.addEventListener('play',()=>b.textContent='⏸');a.addEventListener('pause',()=>b.textContent='▶');a.addEventListener('ended',()=>{a.currentTime=0;a.play().catch(()=>{})});
+ const retry=()=>{if(a.paused&&!held&&$('#gate').classList.contains('off'))a.play().catch(()=>{})};['touchend','click'].forEach(ev=>addEventListener(ev,retry,{passive:true}))}
 setInterval(()=>{const s=Math.max(0,(TARGET-Date.now())/1e3|0),v=[s/86400|0,s%86400/3600|0,s%3600/60|0,s%60];$$('#cd b').forEach((e,i)=>e.textContent=String(v[i]).padStart(2,'0'))},1000);
 /* modal: same page; X / backdrop / Esc / phone Back all close it */
 function openM(t,f){$('#mt').innerHTML=T[L][t];$('#m').classList.add('on');history.pushState({m:1},'');f()}
