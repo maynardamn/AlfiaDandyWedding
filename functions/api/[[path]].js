@@ -26,8 +26,12 @@ export async function onRequest({request:r,env}){
     catch(e){ return J({ok:false},409); } // already claimed
   }
   if(p==='secret'&&post){
-    const ok=env.SECRET_CODE&&cut(b.code,60).toLowerCase()===String(env.SECRET_CODE).toLowerCase();
-    return ok?J({ok:true,info:env.AFTER_PARTY_INFO||''}):J({ok:false},401);
+    // SECRET_CODES = {"your-vip-code":"vip","your-drinks-code":"drinks"}
+    const code=cut(b.code,60).toLowerCase();
+    let map={}; try{ map=JSON.parse(env.SECRET_CODES||'{}'); }catch(e){}
+    const hit=Object.keys(map).find(k=>k.toLowerCase()===code);
+    const kind=hit?map[hit]:null;
+    return code&&(kind==='vip'||kind==='drinks')?J({ok:true,kind}):J({ok:false},401);
   }
   return J({error:'not found'},404);
 }
