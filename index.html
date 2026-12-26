@@ -138,9 +138,9 @@ select:disabled{opacity:.45;background:#ddd;cursor:not-allowed}
  <img class="deco wyg" src="assets/wayang_groom.png" alt="" onerror="this.remove()"><img class="deco wyb" src="assets/wayang_bride.png" alt="" onerror="this.remove()">
  <h2 style="color:var(--grn)" data-t="tp"></h2><span class="jv" style="color:var(--grn)">ꦮꦼꦏ꧀ꦠꦸꦭꦤ꧀ꦥꦁꦒꦺꦴꦤꦤ꧀</span>
  <p><b data-t="dt"></b></p>
- <h2 class="sp" style="margin-top:24px;font-size:54px">Pawiwahan</h2><span class="sub">Akad | <span class="jf">ꦥꦮꦶꦮꦲꦤ꧀</span> | <span data-t="holy"></span></span><p><b>15.00 – 16.30</b></p>
- <h2 class="sp" style="font-size:54px">Panggih</h2><span class="sub">Temu Manten | <span class="jf">ꦥꦁꦒꦶꦃ</span> | <span data-t="pgh"></span></span><p><b>18.30 – 19.00</b></p>
- <h2 class="sp" style="font-size:54px">Pahargyan</h2><span class="sub">Resepsi | <span class="jf">ꦥꦲꦂꦒꦾꦤ꧀</span> | <span data-t="rec"></span></span><p><b>19.00 – 21.00</b></p>
+ <h2 class="sp" style="margin-top:24px;font-size:54px">Pawiwahan</h2><span class="sub">Akad | <span class="jf">ꦥꦮꦶꦮꦲꦤ꧀</span> | <span data-t="holy"></span></span><p><b data-t="t1"></b></p>
+ <h2 class="sp" style="font-size:54px">Panggih</h2><span class="sub">Temu Manten | <span class="jf">ꦥꦁꦒꦶꦃ</span> | <span data-t="pgh"></span></span><p><b data-t="t2"></b></p>
+ <h2 class="sp" style="font-size:54px">Pahargyan</h2><span class="sub">Resepsi | <span class="jf">ꦥꦲꦂꦒꦾꦤ꧀</span> | <span data-t="rec"></span></span><p><b data-t="t3"></b></p>
  <img class="jg rv" src="assets/joglo.png" alt="" onerror="this.remove()">
  <h2 class="sp" style="font-size:28px;margin-top:14px"><a href="https://maps.app.goo.gl/zNeQcw22D89HZA5UA" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px">Griya Sekar Kinasih</a></h2><span class="jv">ꦒꦿꦶꦪꦱꦼꦏꦂꦏꦶꦤꦱꦶꦃ</span>
  <p>Jl. H. Nonon Sonthanie, Duren Jaya, Bekasi Timur, Kota Bekasi, West Java 17112</p>
@@ -194,12 +194,12 @@ const GIFTS=[
 {id:'bedcover1',ic:'🛏️',n:{en:'Bed Cover (Option 1)',id:'Bed Cover (Pilihan 1)'},url:'https://id.shp.ee/DwPKjDpS'},
 {id:'bedcover2',ic:'🛏️',n:{en:'Bed Cover (Option 2)',id:'Bed Cover (Pilihan 2)'},url:'https://id.shp.ee/MH62tsiQ'},
 {id:'microwave',ic:'♨️',n:{en:'Microwave',id:'Microwave'},url:'https://id.shp.ee/RAA5oMxT'},
-{id:'blender',ic:'🍹',n:{en:'Blender',id:'Blender'},url:'https://id.shp.ee/WX2SadLm'},
+{id:'blender',ic:'🍹',n:{en:'Blender',id:'Blender'},url:'https://id.shp.ee/qeyGZhkC'},
 {id:'toolkit',ic:'🧰',n:{en:'Tool Kit',id:'Set Perkakas'},url:'https://id.shp.ee/TBNjKXaa'},
 {id:'airfryer',ic:'🍟',n:{en:'Air Fryer',id:'Air Fryer'},url:'https://id.shp.ee/ci1wFvBH',done:true},
 {id:'cctv',ic:'📹',n:{en:'CCTV',id:'CCTV'},url:'https://id.shp.ee/u6bwNdsj',qty:4},
 {id:'pan',ic:'🍳',n:{en:'Frying Pan',id:'Wajan'},url:'https://id.shp.ee/it71XpCn'},
-{id:'knives',ic:'🔪',n:{en:'Knife Set',id:'Set Pisau Dapur'},url:'https://id.shp.ee/eEVhEuVX'},
+{id:'knives',ic:'🔪',n:{en:'Knife Set',id:'Set Pisau Dapur'},url:'https://id.shp.ee/ky3eX8na'},
 {id:'stove',ic:'🔥',n:{en:'Stove',id:'Kompor'},url:'https://id.shp.ee/QsB7SkYe'},
 {id:'teapot',ic:'🫖',n:{en:'Teapot',id:'Teko Teh'},url:'https://id.shp.ee/nNBHoAT4'}];
 const ACC=[['R. Dandy Yusuf Maynardi','0353167593'],['Alfiaturrokhmah','8850976911']];
@@ -210,7 +210,7 @@ quote:'"It is He who created you from a single soul and made from it, its mate t
 invite:'We would like to invite you to our wedding',journey:'where our journey begins here…',born:'Born and raised in Surabaya, a man called…',son:'Son of',
 venture:'who ventured to Jakarta in pursuit of his dreams, crossed paths with…',woman:'a woman of Yogyakarta heritage, her name is…',dau:'Daughter of',
 story1:'In the midst of life in Greater Jakarta, a chance match on Bumble brought their worlds together.',story2:'Neither could have known that a simple swipe would lead to a lifetime of love, and to this very day.',
-tp:'Insight to Time & Place',pgh:'Bridal Encounter',dt:'Sunday, January 31st, 2027',view:'View Location',loc:'Location & Getting There',sp:'Special Invitation?',cal:'Add to Calendar',
+tp:'Insight to Time & Place',pgh:'Bridal Encounter',t1:'3:00 – 4:30 PM UTC+7',t2:'6:30 – 7:00 PM UTC+7',t3:'7:00 – 9:00 PM UTC+7',dt:'Sunday, January 31st, 2027',view:'View Location',loc:'Location & Getting There',sp:'Special Invitation?',cal:'Add to Calendar',
 att:'Attire Guide',att1:'The Bride & Groom want to keep the event simple & njawani.',att2:'Not mandatory, but if you have Batik & Kebaya, or traditional attire from your own culture, and would like to wear it, it will be very much welcomed.',ty:'Thank you.',holy:'Holy Matrimony',rec:'Reception',gal:'Our Moments',tap:'👆 Tap to flip',more:'4 more photos',made:'created out of thin air with 0 rupiah spent by yours truly 😝 with the help of Canva, Claude &amp; Cloudflare',
 gift:'Wedding Gift',giftp:'Your presence is the greatest gift we could ask for. If you’d like to mark the day with something more, we’ve gathered a few ideas for our new home, and a cashless option too. Every gesture is received with heartfelt gratitude.',
 reg:'Gift Ideas',gnote:'Entirely optional, your presence means the most to us. If you’d like to give something for our new home, here are a few things we’d love. Feel free to go in together: one of you can check out on behalf of the group. Please tap “I bought this” afterwards so others can see.',left:'{n} of {q} still available',bought:'Already bought',sendm:'Send Money',pay:'Send Money',rsvp:'RSVP & Wishes',rsvpp:'Kindly confirm your attendance and leave us a few words. It helps us prepare, and we’ll treasure every message.',yn:'Your name',wish:'Your wishes',yes:'I will attend',no:'Sorry, I can’t attend',send:'Send',
@@ -225,7 +225,7 @@ quote:'"Dialah yang menciptakan kamu dari diri yang satu, dan darinya Dia mencip
 invite:'Dengan hormat kami mengundang Anda ke pernikahan kami',journey:'tempat perjalanan kami dimulai…',born:'Lahir dan besar di Surabaya, seorang pria bernama…',son:'Putra dari',
 venture:'yang merantau ke Jakarta mengejar mimpinya, bertemu dengan…',woman:'seorang perempuan berdarah Yogyakarta, bernama…',dau:'Putri dari',
 story1:'Di tengah hiruk-pikuk Jabodetabek, sebuah match di Bumble mempertemukan dunia mereka.',story2:'Tak ada yang tahu, satu swipe sederhana akan berujung pada cinta seumur hidup, hingga hari ini.',
-tp:'Waktu & Tempat',pgh:'Pertemuan Pengantin',dt:'Minggu, 31 Januari 2027',view:'Lihat Lokasi',loc:'Lokasi & Cara ke Sana',sp:'Undangan Khusus?',cal:'Tambah ke Kalender',
+tp:'Waktu & Tempat',pgh:'Pertemuan Pengantin',t1:'15.00 – 16.30 WIB',t2:'18.30 – 19.00 WIB',t3:'19.00 – 21.00 WIB',dt:'Minggu, 31 Januari 2027',view:'Lihat Lokasi',loc:'Lokasi & Cara ke Sana',sp:'Undangan Khusus?',cal:'Tambah ke Kalender',
 att:'Panduan Busana',att1:'Mempelai ingin acara ini sederhana & njawani.',att2:'Tidak wajib, tetapi jika Anda memiliki Batik & Kebaya atau busana tradisional dari budaya Anda sendiri dan berkenan mengenakannya, kami akan sangat senang menyambutnya.',ty:'Terima kasih.',holy:'Holy Matrimony',rec:'Reception',gal:'Momen Kami',tap:'👆 Ketuk untuk membalik',more:'4 foto lainnya',made:'dibuat dari nol dengan 0 rupiah oleh yours truly 😝 berkat bantuan Canva, Claude &amp; Cloudflare',
 gift:'Hadiah Pernikahan',giftp:'Kehadiran Anda adalah hadiah terbaik bagi kami. Jika berkenan memberi tanda kasih, kami telah menyiapkan beberapa ide untuk rumah baru kami, juga opsi nontunai. Setiap perhatian akan kami terima dengan penuh rasa syukur.',
 reg:'Ide Kado',gnote:'Sepenuhnya opsional, kehadiran Anda sudah paling berarti bagi kami. Kalau berkenan memberi sesuatu untuk rumah baru kami, berikut beberapa hal yang akan kami syukuri. Boleh juga patungan: cukup satu orang yang checkout mewakili. Setelah itu, mohon tekan “Sudah saya beli” agar yang lain tahu.',left:'{n} dari {q} masih tersedia',bought:'Sudah dibeli',sendm:'Kirim Uang',pay:'Kirim Uang',rsvp:'RSVP & Ucapan',rsvpp:'Mohon konfirmasi kehadiran dan tinggalkan ucapan untuk kami. Ini membantu persiapan kami, dan setiap pesan akan kami simpan dengan senang hati.',yn:'Nama Anda',wish:'Ucapan & doa',yes:'Saya akan hadir',no:'Maaf, tidak bisa hadir',send:'Kirim',
